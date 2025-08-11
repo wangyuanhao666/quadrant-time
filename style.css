@@ -1,0 +1,2839 @@
+/* 引入现代化配色系统 */
+:root {
+    /* 主色调 - 渐变蓝紫色系 */
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --primary-color: #667eea;
+    --primary-dark: #5a67d8;
+    
+    /* 辅助色系 */
+    --accent-orange: #ff6b35;
+    --accent-green: #4ecdc4;
+    --accent-purple: #a8e6cf;
+    
+    /* 中性色系 */
+    --bg-primary: #fafbfc;
+    --bg-secondary: #f7fafc;
+    --text-primary: #2d3748;
+    --text-secondary: #4a5568;
+    --text-muted: #718096;
+    
+    /* 阴影系统 */
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+    --shadow-md: 0 4px 6px rgba(0,0,0,0.07), 0 1px 3px rgba(0,0,0,0.06);
+    --shadow-lg: 0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05);
+    --shadow-xl: 0 20px 25px rgba(0,0,0,0.1), 0 10px 10px rgba(0,0,0,0.04);
+    
+    /* 边框半径系统 */
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    
+    /* 原有变量保持兼容性 */
+    --bg-color: #f4f7f9;
+    --font-color: #333;
+    --border-color: #e0e0e0;
+    --card-bg-color: #ffffff;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --hover-shadow-color: rgba(0, 0, 0, 0.15);
+    --red-quadrant: #ffebee;
+    --red-quadrant-border: #ffcdd2;
+    --yellow-quadrant: #fffde7;
+    --yellow-quadrant-border: #fff9c4;
+    --blue-quadrant: #e3f2fd;
+    --blue-quadrant-border: #bbdefb;
+    --green-quadrant: #e8f5e9;
+    --green-quadrant-border: #c8e6c9;
+    --button-bg: #4CAF50;
+    --button-text: white;
+}
+
+/* 深色模式优化 */
+body.dark-mode {
+    --bg-primary: #1a202c;
+    --bg-secondary: #2d3748;
+    --text-primary: #f7fafc;
+    --text-secondary: #e2e8f0;
+    --text-muted: #a0aec0;
+    --primary-gradient: linear-gradient(135deg, #4c51bf 0%, #553c9a 100%);
+    
+    /* 原有变量保持兼容性 */
+    --bg-color: #1a1d23;
+    --font-color: #e8eaed;
+    --border-color: #4a5568;
+    --card-bg-color: #2d3748;
+    --shadow-color: rgba(0,0,0,0.6);
+    --hover-shadow-color: rgba(0,0,0,0.8);
+    --red-quadrant: #4a2c2a;
+    --red-quadrant-border: #e53e3e;
+    --yellow-quadrant: #4a3d2a;
+    --yellow-quadrant-border: #d69e2e;
+    --blue-quadrant: #2a3a4a;
+    --blue-quadrant-border: #3182ce;
+    --green-quadrant: #2a4a32;
+    --green-quadrant-border: #38a169;
+    --button-bg: #38a169;
+    --button-text: #fff;
+}
+
+/* Logo区域样式 */
+.logo-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+}
+
+/* 居中标题区域样式 - 调整后的样式 */
+.center-titles {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    padding: 0.5rem 0;
+}
+
+.main-title {
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+    line-height: 1.4;
+    font-family: 'Noto Serif SC', serif;
+    font-style: italic;
+    letter-spacing: 0.05em;
+}
+
+.sub-title {
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    font-weight: 500;
+    color: #6366f1; /* 与logo相同的颜色 */
+    font-family: 'Noto Sans SC', sans-serif;
+    opacity: 0.9;
+    letter-spacing: 0.02em;
+    cursor: pointer; /* 添加手型光标 */
+    transition: all 0.3s ease;
+}
+
+.sub-title:hover {
+    color: #4f46e5; /* 悬停时稍微深一点的颜色 */
+    text-decoration: underline;
+}
+
+.header-top {
+    display: none;
+}
+
+#theme-toggle-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: rgba(102, 126, 234, 0.1);
+    cursor: pointer;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(102, 126, 234, 0.2);
+}
+#theme-toggle-btn:hover {
+    background: rgba(102, 126, 234, 0.2);
+    transform: scale(1.1);
+}
+body.dark-mode #theme-toggle-btn:hover {
+    background: rgba(255,255,255,0.07);
+}
+#theme-toggle-btn::before {
+    content: '\2600'; /* ☀️ */
+    color: #ffb300;
+    transition: content 0.2s;
+}
+body.dark-mode #theme-toggle-btn::before {
+    content: '\1F319'; /* 🌙 */
+    color: #90caf9;
+}
+
+/* Hero区域样式 - 已注释 */
+/*
+.hero-section {
+    position: relative;
+    min-height: 40vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 3rem;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.hero-background {
+    position: absolute;
+    inset: 0;
+    background: var(--primary-gradient);
+    opacity: 0.95;
+}
+
+.hero-pattern {
+    position: absolute;
+    inset: 0;
+    background-image: 
+        radial-gradient(circle at 25% 25%, rgba(255,255,255,0.1) 0%, transparent 50%),
+        radial-gradient(circle at 75% 75%, rgba(255,255,255,0.05) 0%, transparent 50%);
+    background-size: 100px 100px;
+    animation: patternMove 20s linear infinite;
+}
+
+@keyframes patternMove {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(50px, 50px); }
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: white;
+    max-width: 800px;
+    padding: 2rem;
+}
+
+.motto-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-lg);
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 2rem;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.hero-title-group {
+    margin-bottom: 2rem;
+}
+
+.hero-title .title-main {
+    display: block;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.hero-title .title-sub {
+    display: block;
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    font-weight: 400;
+    opacity: 0.9;
+    font-family: 'Noto Serif SC', serif;
+}
+
+.hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 0.25rem;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    opacity: 0.8;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.theme-toggle-modern {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    width: 50px;
+    height: 50px;
+    border: none;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 50%;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.theme-toggle-modern:hover {
+    background: rgba(255,255,255,0.25);
+    transform: scale(1.1);
+}
+
+.theme-toggle-modern .fa-moon {
+    display: none;
+}
+
+body.dark-mode .theme-toggle-modern .fa-sun {
+    display: none;
+}
+
+body.dark-mode .theme-toggle-modern .fa-moon {
+    display: block;
+}
+*/
+
+/* 字体系统 */
+body {
+    font-family: 'Noto Sans SC', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-weight: 400;
+    line-height: 1.7;
+    letter-spacing: 0.01em;
+    background-color: var(--bg-color);
+    color: var(--font-color);
+    margin: 0;
+    padding: 10px;
+}
+
+.serif {
+    font-family: 'Noto Serif SC', 'Times New Roman', serif;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+/* 标题层次系统 */
+h1 {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+}
+
+h2 {
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--text-primary);
+}
+
+h3 {
+    font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--text-secondary);
+}
+
+.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 3rem auto;
+    max-width: 600px;
+    background: var(--bg-secondary);
+    padding: 0.5rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    animation: slideInRight 0.6s ease-out 0.2s both;
+}
+
+.tab-button {
+    flex: 1;
+    padding: 1rem 1.5rem;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-weight: 500;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.tab-button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--primary-gradient);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+}
+
+.tab-button:hover {
+    color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+.tab-button.active {
+    color: white;
+    font-weight: 600;
+    box-shadow: var(--shadow-md);
+}
+
+.tab-button.active::before {
+    opacity: 1;
+}
+
+body.dark-mode .tabs {
+    background: transparent;
+}
+
+body.dark-mode .tab-button {
+    background: var(--card-bg-color);
+    border-color: var(--border-color);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .tab-button:hover {
+    border-color: var(--button-bg);
+    box-shadow: 0 4px 12px rgba(56, 161, 105, 0.3);
+}
+
+
+
+
+
+/* 确保视图切换正确 */
+.view {
+    display: none;
+}
+
+.view.active {
+    display: block;
+}
+
+.view.quadrant-view.active {
+    display: grid !important;
+}
+
+/* 添加任务页面样式优化 */
+#list-view {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+#initial-add-container {
+    text-align: center;
+    padding: 60px 20px;
+    background: var(--card-bg-color);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px var(--shadow-color);
+    margin-bottom: 20px;
+}
+
+#initial-add-btn {
+    background: var(--button-bg);
+    color: var(--button-text);
+    border: none;
+    border-radius: 8px;
+    padding: 16px 32px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 0 auto;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(76, 175, 80, 0.2);
+}
+
+#initial-add-btn:hover {
+    background: #45a049;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(76, 175, 80, 0.3);
+}
+
+#initial-add-btn .material-icons {
+    font-size: 20px;
+}
+
+/* 任务列表样式 */
+.task-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.task-list .task-item {
+    background: var(--card-bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 6px 8px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.task-list .task-item:hover {
+    box-shadow: 0 2px 8px var(--hover-shadow-color);
+    transform: translateY(-1px);
+}
+
+/* 全选区域样式 - 简化对齐方案 */
+.task-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 8px;
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 8px;
+    background: rgba(255,255,255,0.8);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    min-height: 60px;
+}
+
+.dark-theme .task-actions {
+    background-color: #2a2a2a;
+    border-bottom-color: #333;
+    background: rgba(45, 55, 72, 0.8);
+    border-color: rgba(255,255,255,0.08);
+}
+
+.task-selection {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 0;
+}
+
+.task-selection input[type="checkbox"] {
+    width: 14px;
+    height: 14px;
+    margin: 0;
+    cursor: pointer;
+    accent-color: #2196f3;
+    transform: none;
+    /* 向下微调1像素 */
+    margin-top: 1px;
+}
+
+.task-selection label {
+    font-size: 14px;
+    cursor: pointer;
+    user-select: none;
+    color: var(--font-color);
+    line-height: 1;
+}
+
+#delete-selected-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    background-color: #f44336;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.2s;
+    /* 确保与任务项右侧按钮对齐 */
+    margin-right: 0;
+}
+
+#delete-selected-btn:hover {
+    background-color: #d32f2f;
+}
+
+#delete-selected-btn .material-icons {
+    font-size: 16px;
+}
+
+.danger-btn {
+    background: #f44336;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.2s ease;
+}
+
+.danger-btn:hover {
+    background: #d32f2f;
+}
+
+/* 任务输入表单样式优化 - 移除多余的框 */
+.task-input-form {
+    background: transparent; /* 移除背景色 */
+    border: none; /* 移除边框 */
+    border-radius: 0;
+    padding: 0; /* 移除内边距 */
+    margin-bottom: 20px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.task-input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1rem;
+    background: var(--bg-color);
+    color: var(--font-color);
+}
+
+/* 保持输入框本身的样式，但移除外层容器的视觉框架 */
+.task-input:focus {
+    outline: none;
+    border-color: var(--button-bg);
+    box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+}
+
+.task-submit-btn {
+    background: var(--button-bg);
+    color: var(--button-text);
+    border: none;
+    border-radius: 6px;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.task-submit-btn:hover {
+    background: #45a049;
+}
+
+/* 黑夜模式适配 */
+body.dark-mode #initial-add-container {
+    background: var(--card-bg-color);
+}
+
+body.dark-mode .task-input {
+    background: var(--card-bg-color);
+    border-color: #444;
+    color: #f5f5f5;
+}
+
+body.dark-mode .task-input:focus {
+    border-color: #66bb6a;
+    box-shadow: 0 0 0 2px rgba(102, 187, 106, 0.2);
+}
+
+body.dark-mode .task-input::placeholder {
+    color: #888;
+}
+
+.quadrant-view {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 1.5rem;
+    min-height: 70vh;
+    margin: 2rem auto;
+    max-width: 1200px;
+}
+
+/* 象限容器样式 */
+.quadrant {
+    background: var(--bg-secondary);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden; /* 重新添加这一行 */
+    display: flex;
+    flex-direction: column;
+    min-height: 280px;
+    animation: scaleIn 0.5s ease-out;
+}
+
+.quadrant::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--quadrant-color, var(--primary-gradient));
+}
+
+.quadrant:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* 象限标题样式 - 水平对齐 */
+.quadrant h3 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid rgba(0,0,0,0.05);
+    margin: 0 0 8px 0;
+    padding: 6px 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--font-color);
+    position: relative;
+    height: 28px;
+    min-height: 28px;
+}
+
+/* 右侧按钮组 */
+.quadrant h3 .header-buttons {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* 放大按钮 */
+.expand-btn {
+    background: none;
+    border: none;
+    color: var(--font-color);
+    cursor: pointer;
+    padding: 2px;
+    border-radius: 4px;
+    opacity: 0.6;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.expand-btn:hover {
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.1);
+    transform: scale(1.1);
+}
+
+.expand-btn .material-icons {
+    font-size: 16px;
+}
+
+/* 标题文字区域 */
+.quadrant h3 .title-text {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    flex: 1;
+    justify-content: center;
+    margin: 0 8px;
+}
+
+.quadrant-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    margin-right: 6px;
+    flex-shrink: 0;
+}
+
+/* 任务计数标签 */
+.task-count {
+    background: var(--primary-gradient);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    font-weight: 600;
+    min-width: 24px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+/* 任务区域 - 设置最大高度以触发滚动 */
+.quadrant-tasks {
+    flex: 1;
+    overflow-y: auto;
+    padding: 6px 4px;
+    margin-bottom: 12px;
+    max-height: 220px; /* 调整为220px，能容纳3个任务项 */
+}
+
+/* 放大模式下的任务区域 - 移除滚动限制 */
+.quadrant.expanded .quadrant-tasks {
+    max-height: none;
+    overflow-y: visible;
+    padding: 12px 8px;
+}
+
+.quadrant-tasks .task-item {
+    margin-bottom: 8px;
+    padding: 6px 14px;
+}
+
+/* 任务项布局调整 - 移除左侧颜色条，使用纯白色背景 */
+.task-item {
+    background: white;
+    border-radius: var(--radius-md);
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.75rem;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(0,0,0,0.08); /* 移除左侧颜色条，改为统一边框 */
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 50px;
+}
+
+.task-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    transition: left 0.5s ease;
+}
+
+.task-item:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: rgba(0,0,0,0.12); /* 悬停时边框稍微加深 */
+}
+
+.task-item:hover::before {
+    left: 100%;
+}
+
+.task-item:last-child {
+    margin-bottom: 0;
+}
+
+.task-content {
+    flex: 1;
+    min-width: 0;
+}
+
+/* 任务复选框样式 - 向右微调 */
+.task-checkbox {
+    display: flex;
+    align-items: center;
+    margin-right: 12px;
+    margin-left: 8px;  /* 向右移动9像素 */
+    flex-shrink: 0;
+}
+
+.task-checkbox input[type="checkbox"] {
+    width: 14px;
+    height: 14px;
+    margin: 0;
+    cursor: pointer;
+    accent-color: #2196f3;
+    transform: none;
+    margin-top: -1px;
+}
+
+/* 任务详情 */
+.task-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.task-title {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 1rem;
+    line-height: 1.4;
+    margin-bottom: 0.5rem;
+    word-wrap: break-word;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOut {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+@keyframes slideInBounce {
+    0% {
+        transform: translateX(100%) scale(0.8);
+        opacity: 0;
+    }
+    60% {
+        transform: translateX(-10px) scale(1.05);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(0) scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOutBounce {
+    0% {
+        transform: translateX(0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(100%) scale(0.8);
+        opacity: 0;
+    }
+}
+
+.page-notification {
+    cursor: pointer;
+    user-select: none;
+}
+
+.page-notification:hover {
+    transform: scale(1.02);
+    transition: transform 0.2s ease;
+}
+
+/* 调整任务元数据的布局 */
+.task-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+}
+
+.priority-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+}
+
+.priority-1 .priority-badge {
+    background: rgba(255, 107, 107, 0.1);
+    color: #e53e3e;
+}
+
+.priority-2 .priority-badge {
+    background: rgba(255, 167, 38, 0.1);
+    color: #d69e2e;
+}
+
+.priority-3 .priority-badge {
+    background: rgba(66, 165, 245, 0.1);
+    color: #3182ce;
+}
+
+.priority-4 .priority-badge {
+    background: rgba(102, 187, 106, 0.1);
+    color: #38a169;
+}
+
+/* 持续通知样式 */
+.persistent-notification {
+    position: relative;
+    overflow: hidden;
+}
+
+.notification-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.notification-icon {
+    font-size: 24px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.notification-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.notification-title {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.notification-task {
+    font-size: 13px;
+    margin-bottom: 4px;
+    word-wrap: break-word;
+}
+
+.notification-time {
+    font-size: 11px;
+    opacity: 0.9;
+}
+
+.notification-close {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    flex-shrink: 0;
+}
+
+.notification-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.notification-close .material-icons {
+    font-size: 16px;
+    color: white;
+}
+
+/* 动画效果 */
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOutRight {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+/* 深色模式适配 */
+body.dark-mode .persistent-notification {
+    background: linear-gradient(135deg, #e74c3c, #c0392b) !important;
+    box-shadow: 0 4px 16px rgba(231, 76, 60, 0.4);
+}
+
+.task-buttons {
+    display: flex;
+    gap: 6px;
+    margin-left: 12px;
+    flex-shrink: 0;
+}
+
+.task-buttons span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.task-buttons span .material-icons {
+    font-size: 16px;
+}
+
+.task-buttons span:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+body.dark-mode .task-buttons span:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* 每日一签页面样式 */
+#fortune-view {
+    padding: 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 80vh;
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+}
+
+.fortune-container {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+}
+
+.fortune-header {
+    margin-bottom: 40px;
+    color: white;
+}
+
+.date-display {
+    margin-bottom: 20px;
+}
+
+.date-main {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.date-lunar {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    font-family: 'Ma Shan Zheng', cursive;
+}
+
+.fortune-title {
+    font-size: 2.2rem;
+    font-weight: bold;
+    margin-bottom: 8px;
+    background: linear-gradient(45deg, #ffd700, #ffed4e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.fortune-subtitle {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    font-family: 'Ma Shan Zheng', cursive;
+}
+
+.fortune-card {
+    background: #f8f6f0; /* 米白色背景，更接近传统纸张 */
+    border-radius: 20px;
+    padding: 40px;
+    margin: 30px 0;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    backdrop-filter: blur(10px);
+    position: relative;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #d4af37; /* 金色边框 */
+}
+
+.fortune-envelope {
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.fortune-envelope:hover {
+    transform: scale(1.05);
+}
+
+.envelope-front {
+    background: linear-gradient(135deg, #ff6b6b, #feca57);
+    width: 200px;
+    height: 120px;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+.envelope-front::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+    transform: rotate(45deg);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+.envelope-seal {
+    font-size: 2rem;
+    margin-bottom: 8px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.envelope-text {
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-align: center;
+    line-height: 1.3;
+}
+
+.fortune-content {
+    text-align: center;
+    animation: fadeInUp 0.8s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fortune-text {
+    font-size: 32px; /* 增大字体 */
+    font-weight: bold;
+    color: #2c3e50; /* 深色文字，更接近传统墨色 */
+    margin-bottom: 20px;
+    text-align: center;
+    line-height: 1.4;
+    font-family: 'Ma Shan Zheng', serif; /* 使用更传统的字体 */
+    letter-spacing: 2px; /* 增加字间距 */
+}
+
+.fortune-meaning {
+    font-size: 1.2rem;
+    color: #34495e; /* 深灰色 */
+    margin-bottom: 15px;
+    line-height: 1.6;
+    font-family: 'Ma Shan Zheng', serif;
+}
+
+.fortune-advice {
+    font-size: 1.1rem;
+    color: #5d6d7e; /* 中等灰色 */
+    font-style: normal; /* 移除斜体 */
+    line-height: 1.5;
+    font-family: 'Ma Shan Zheng', serif;
+}
+
+.fortune-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.fortune-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.fortune-btn.primary {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+}
+
+.fortune-btn.primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.fortune-btn.secondary {
+    background: linear-gradient(135deg, #ffeaa7, #fab1a0);
+    color: #2d3436;
+}
+
+.fortune-btn.secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 234, 167, 0.4);
+}
+
+.fortune-btn.reset {
+    background: linear-gradient(135deg, #74b9ff, #0984e3);
+    color: white;
+}
+
+.fortune-btn.reset:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(116, 185, 255, 0.4);
+}
+
+/* 星星撒落动画 */
+.stars-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.star {
+    position: absolute;
+    color: #ffd700;
+    font-size: 1.5rem;
+    animation: starFall 3s ease-in-out forwards;
+    opacity: 0;
+}
+
+@keyframes starFall {
+    0% {
+        opacity: 1;
+        transform: translateY(-50px) rotate(0deg) scale(0);
+    }
+    10% {
+        opacity: 1;
+        transform: translateY(0px) rotate(36deg) scale(1);
+    }
+    90% {
+        opacity: 1;
+        transform: translateY(calc(100vh - 100px)) rotate(360deg) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(calc(100vh - 50px)) rotate(396deg) scale(0);
+    }
+}
+
+/* 深色模式适配 */
+body.dark-mode #fortune-view {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+}
+
+body.dark-mode .fortune-card {
+    background: #2c3e50; /* 深色背景 */
+    border-color: #f39c12; /* 橙金色边框 */
+    color: #e2e8f0;
+}
+
+body.dark-mode .fortune-text {
+    color: #ecf0f1; /* 浅色文字 */
+}
+
+body.dark-mode .fortune-meaning {
+    color: #bdc3c7;
+}
+
+body.dark-mode .fortune-advice {
+    color: #95a5a6;
+}
+
+/* 确保Material Icons图标对齐 */
+.task-actions-container .material-icons {
+    font-size: 16px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 特别处理置顶星标图标 */
+.pin-star .material-icons {
+    font-size: 16px;
+    line-height: 1;
+}
+
+/* 特别处理删除图标 */
+.delete-task .material-icons {
+    font-size: 16px;
+    line-height: 1;
+}
+
+
+
+/* 全屏模式样式 */
+.quadrant-view.fullscreen-mode {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+    height: 85vh;
+}
+
+.quadrant-view.fullscreen-mode .quadrant {
+    display: none;
+}
+
+.quadrant-view.fullscreen-mode .quadrant.expanded {
+    display: flex;
+    min-height: auto;
+    height: 100%;
+}
+
+.quadrant.expanded {
+    box-shadow: 0 8px 32px var(--hover-shadow-color);
+}
+
+.quadrant.expanded .expand-btn .material-icons {
+    content: 'fullscreen_exit';
+}
+
+/* 任务操作按钮 */
+.task-actions-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    transition: opacity 0.2s;
+    margin-right: 16px; /* 与删除按钮对齐 */
+}
+
+.task-item:hover .task-actions-container {
+    opacity: 1;
+}
+
+.task-actions-container span {
+    padding: 4px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    font-size: 16px;
+}
+
+.task-actions-container span:hover {
+    background-color: rgba(0,0,0,0.08);
+}
+
+/* 深色模式下的复选框样式 */
+body.dark-mode .task-selection input[type="checkbox"],
+body.dark-mode .task-checkbox input[type="checkbox"] {
+    accent-color: #64b5f6;
+}
+
+body.dark-mode .task-selection label {
+    color: var(--font-color);
+}
+
+body.dark-mode .task-item {
+    background: #2d2d2d;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+body.dark-mode .task-item:hover {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+}
+
+/* 深色模式下的任务操作按钮 */
+body.dark-mode .task-actions-container span {
+    color: #e2e8f0;
+}
+
+body.dark-mode .task-actions-container span:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+/* 添加任务按钮 */
+.add-task-btn {
+    background: var(--button-bg);
+    color: var(--button-text);
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+    margin-top: auto;
+}
+
+.add-task-btn:hover {
+    background: #45a049;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
+}
+
+.add-task-btn .material-icons {
+    font-size: 18px;
+}
+
+/* 进度徽章 */
+.progress-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(76, 175, 80, 0.9);
+    color: white;
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-weight: 500;
+    z-index: 10;
+}
+
+/* 空状态 */
+.empty-state {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 120px;
+    color: #999;
+    font-style: italic;
+    font-size: 0.9rem;
+    text-align: center;
+    line-height: 1.4;
+}
+
+/* 象限特定颜色 */
+.quadrant#q1::before {
+    background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+}
+
+.quadrant#q2::before {
+    background: linear-gradient(135deg, #ffa726, #ff9800);
+}
+
+.quadrant#q3::before {
+    background: linear-gradient(135deg, #42a5f5, #2196f3);
+}
+
+.quadrant#q4::before {
+    background: linear-gradient(135deg, #66bb6a, #4caf50);
+}
+
+#q1 {
+    background: linear-gradient(135deg, var(--red-quadrant) 0%, rgba(255,235,238,0.8) 100%);
+    border-color: var(--red-quadrant-border);
+}
+
+#q2 {
+    background: linear-gradient(135deg, var(--yellow-quadrant) 0%, rgba(255,253,231,0.8) 100%);
+    border-color: var(--yellow-quadrant-border);
+}
+
+#q3 {
+    background: linear-gradient(135deg, var(--blue-quadrant) 0%, rgba(227,242,253,0.8) 100%);
+    border-color: var(--blue-quadrant-border);
+}
+
+#q4 {
+    background: linear-gradient(135deg, var(--green-quadrant) 0%, rgba(232,245,233,0.8) 100%);
+    border-color: var(--green-quadrant-border);
+}
+
+/* 黑夜模式适配 - 优化版本 */
+.dark-theme .task-item {
+    border-bottom-color: #333;
+    background: rgba(45, 55, 72, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--font-color);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.dark-theme .task-item:hover {
+    background-color: #2a2a2a;
+    background: rgba(45, 55, 72, 1);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .task-item {
+    background: white; /* 深色模式下也保持白色背景 */
+    border: 1px solid rgba(0,0,0,0.08);
+    color: #333; /* 深色模式下文字改为深色以保持对比度 */
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+body.dark-mode .task-item:hover {
+    background: white;
+    border-color: rgba(0,0,0,0.12);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+body.dark-mode .task-title {
+    color: #333; /* 深色模式下任务标题也改为深色 */
+}
+
+body.dark-mode .task-meta {
+    color: #666; /* 深色模式下任务元信息改为中等深度的灰色 */
+}
+
+body.dark-mode .task-actions-container span {
+    color: #e2e8f0;
+}
+
+body.dark-mode .task-actions-container span:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+body.dark-mode .empty-state {
+    color: #718096;
+    font-size: 1rem;
+    font-weight: 500;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+    opacity: 0.9;
+}
+
+body.dark-mode .progress-badge {
+    background: rgba(56, 161, 105, 0.9);
+    color: #ffffff;
+}
+
+/* 象限标题分隔线优化 */
+body.dark-mode .quadrant h3 {
+    color: #ffffff;
+    border-bottom-color: #4a5568;
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+    font-size: 1.15rem;
+}
+
+/* 象限标题文字区域优化 */
+body.dark-mode .quadrant h3 .title-text {
+    color: #ffffff;
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+/* 象限边框优化 */
+body.dark-mode .quadrant {
+    border-color: #4a5568;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+body.dark-mode .quadrant:hover {
+    border-color: #718096;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+}
+
+/* 象限图标优化 */
+body.dark-mode .quadrant-dot {
+    box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+}
+
+/* 深色模式下的添加任务按钮 */
+body.dark-mode .add-task-btn {
+    background: #38a169;
+    color: #ffffff;
+    border: 1px solid #2f855a;
+}
+
+body.dark-mode .add-task-btn:hover {
+    background: #2f855a;
+    box-shadow: 0 4px 12px rgba(56, 161, 105, 0.3);
+}
+
+/* 深色模式下的初始添加按钮 */
+body.dark-mode #initial-add-btn {
+    background: #38a169;
+    color: #ffffff;
+    border: 2px solid #2f855a;
+}
+
+body.dark-mode #initial-add-btn:hover {
+    background: #2f855a;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(56, 161, 105, 0.3);
+}
+
+/* 深色模式下的标签页按钮 */
+body.dark-mode .tab-button {
+    background: rgba(45, 55, 72, 0.8);
+    color: #e2e8f0;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode .tab-button:hover {
+    background: rgba(45, 55, 72, 1);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+body.dark-mode .tab-button.active {
+    background: #38a169;
+    color: #ffffff;
+    border-color: #2f855a;
+    box-shadow: 0 2px 8px rgba(56, 161, 105, 0.3);
+}
+
+
+
+/* 深色模式下的展开按钮 */
+body.dark-mode .expand-btn {
+    color: #ffffff;
+    opacity: 0.8;
+}
+
+body.dark-mode .expand-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    opacity: 1;
+}
+
+/* 深色模式下的任务计数标签 */
+body.dark-mode .task-count {
+    background: #38a169;
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+/* 深色模式下的置顶星标 */
+body.dark-mode .pin-star {
+    color: #a0aec0;
+}
+
+body.dark-mode .pin-star:hover {
+    color: #ffd700;
+    text-shadow: 0 2px 8px rgba(255, 215, 0, 0.3);
+}
+
+body.dark-mode .pin-star.pinned {
+    color: #ffd700;
+    text-shadow: 0 2px 8px rgba(255, 215, 0, 0.3);
+}
+
+/* 深色模式下的编辑按钮 */
+body.dark-mode .edit-task {
+    color: #63b3ed;
+}
+
+body.dark-mode .edit-task:hover {
+    background-color: rgba(99, 179, 237, 0.2);
+    color: #90cdf4;
+}
+
+/* 深色模式下的删除按钮 */
+body.dark-mode .danger-btn {
+    background: #e53e3e;
+    color: #ffffff;
+}
+
+body.dark-mode .danger-btn:hover {
+    background: #c53030;
+    box-shadow: 0 4px 12px rgba(229, 62, 62, 0.3);
+}
+
+/* 深色模式下的模态框按钮 */
+body.dark-mode .modal-actions button {
+    background-color: #4a5568;
+    color: #e2e8f0;
+    border: 1px solid #2d3748;
+}
+
+body.dark-mode .modal-actions button:hover {
+    background-color: #2d3748;
+    color: #ffffff;
+}
+
+body.dark-mode .modal-actions button.primary {
+    background-color: #38a169;
+    color: #ffffff;
+}
+
+body.dark-mode .modal-actions button.primary:hover {
+    background-color: #2f855a;
+}
+
+body.dark-mode .modal-actions button.danger {
+    background-color: #e53e3e;
+    color: #ffffff;
+}
+
+body.dark-mode .modal-actions button.danger:hover {
+    background-color: #c53030;
+}
+
+/* 确保dashboard-view的基本样式 */
+#dashboard-view {
+    padding: 20px 0;
+}
+
+.dashboard-section {
+    margin: 0;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.dashboard-card {
+    background: var(--card-bg-color);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border: 1px solid var(--border-color);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.card-header h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--font-color);
+}
+
+.card-header i {
+    font-size: 1.2rem;
+    color: var(--primary-color);
+}
+
+.chart-container {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.metric-item {
+    text-align: center;
+    padding: 1rem;
+    background: rgba(var(--primary-color-rgb), 0.05);
+    border-radius: 8px;
+}
+
+.metric-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 0.25rem;
+}
+
+.metric-label {
+    font-size: 0.85rem;
+    color: var(--font-color);
+    opacity: 0.7;
+}
+
+/* 移除原有的motto和header-top样式冲突 */
+.motto {
+    display: none;
+}
+
+/* 移动端优化 */
+@media (max-width: 768px) {
+    .hero-section {
+        min-height: 50vh;
+        padding: 1rem;
+    }
+    
+    .hero-stats {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .tabs {
+        flex-direction: column;
+        max-width: 300px;
+    }
+    
+    .quadrant-view {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(4, 1fr);
+        gap: 1rem;
+    }
+    
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .theme-toggle-modern {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        z-index: 1000;
+    }
+    
+    .container {
+        padding: 10px;
+    }
+    
+    .logo-section {
+        margin-bottom: 1.5rem;
+    }
+    
+    .logo {
+        font-size: 1.5rem;
+    }
+    
+    .center-titles {
+        margin-bottom: 2rem;
+        padding: 1rem 0;
+    }
+    
+    .main-title {
+        font-size: 1.1rem;
+        margin-bottom: 0.8rem;
+    }
+    
+    .sub-title {
+        font-size: 0.8rem;
+    }
+    
+    .header-top h1 {
+        font-size: 1.5rem;
+    }
+    
+    .tab-button {
+        padding: 16px;
+        font-size: 1.1rem;
+    }
+    
+    #initial-add-container {
+        padding: 40px 16px;
+    }
+    
+    .quadrant {
+        min-height: 200px;
+    }
+    
+    .task-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+    
+    .task-input-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 1rem;
+    }
+    
+    .hero-content {
+        padding: 1rem;
+    }
+    
+    .quadrant {
+        padding: 1rem;
+    }
+    
+    .task-item {
+        padding: 0.75rem 1rem;
+    }
+    
+    .logo-section {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+    
+    #theme-toggle-btn {
+        position: absolute;
+        top: 0;
+        right: 0;
+    }
+    
+    .center-titles {
+        margin-bottom: 1.5rem;
+    }
+    
+    .header-top {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+    }
+    
+    .motto {
+        font-size: 0.9rem;
+        display: none;
+    }
+}
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.4);
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 500px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    color: var(--font-color);
+}
+body.dark-mode .modal-content {
+    background-color: #2d3748;
+    border: 1px solid #4a5568;
+    color: var(--font-color);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+.modal-close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.modal-body .form-group {
+    margin-bottom: 15px;
+}
+
+.modal-body label {
+    display: block;
+    margin-bottom: 5px;
+    color: #444;
+    font-weight: 500;
+}
+body.dark-mode .modal-body label {
+    color: #f5f5f5;
+}
+
+.modal-body input, .modal-body select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box;
+    background: #fff;
+    color: #222;
+}
+body.dark-mode .modal-body input, 
+body.dark-mode .modal-body select {
+    background: #1a202c;
+    color: #e8eaed;
+    border: 1px solid #4a5568;
+}
+
+body.dark-mode .modal-body input:focus,
+body.dark-mode .modal-body select:focus {
+    border-color: #38a169;
+    box-shadow: 0 0 0 2px rgba(56, 161, 105, 0.2);
+}
+body.dark-mode .modal-body input::placeholder {
+    color: #888;
+}
+
+.modal-actions {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.modal-actions button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: #f0f0f0;
+}
+
+.modal-actions button.primary {
+     background-color: var(--button-bg);
+     color: var(--button-text);
+}
+
+.modal-actions button.danger {
+    background-color: #f44336;
+    color: white;
+}
+
+.date-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 15px;
+}
+.date-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+.date-col label {
+    margin-bottom: 5px;
+}
+.date-col input[type="date"] {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 16px;
+    background: #fff;
+    color: #222;
+}
+body.dark-mode .date-col input[type="date"] {
+    background: #181c1f;
+    color: #f5f5f5;
+    border: 1px solid #444a52;
+}
+
+.date-col input[type="datetime-local"] {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 16px;
+    background: #fff;
+    color: #222;
+}
+body.dark-mode .date-col input[type="datetime-local"] {
+    background: #181c1f;
+    color: #f5f5f5;
+    border: 1px solid #444a52;
+} 
+
+.quadrant-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: middle;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.10);
+}
+
+ 
+
+.help-fab {
+    position: fixed;
+    right: 32px;
+    bottom: 32px;
+    z-index: 1200;
+    background: #1976d2;
+    color: #fff;
+    border: none;
+    border-radius: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    padding: 12px 28px;
+    font-size: 17px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s;
+}
+.help-fab:hover {
+    background: #1565c0;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.22);
+}
+.help-btn-bar {
+    display: flex;
+    justify-content: center;
+    margin: 36px 0 0 0;
+}
+.help-main-btn {
+    background: #1976d2;
+    color: #fff;
+    border: none;
+    border-radius: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+    padding: 14px 38px;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s;
+}
+.help-main-btn:hover {
+    background: #1565c0;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+}
+body.dark-mode .help-main-btn {
+    background: #388e3c;
+    color: #fff;
+}
+body.dark-mode .help-main-btn:hover {
+    background: #2e7031;
+}
+
+.help-modal-content {
+    max-width: 540px;
+    min-width: 320px;
+    padding: 0;
+}
+.help-modal-body {
+    padding: 32px 32px 18px 32px;
+}
+.help-title {
+    color: #1976d2;
+    font-size: 1.6rem;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+.help-subtitle {
+    color: #789;
+    font-size: 1.1rem;
+    margin-bottom: 18px;
+}
+.help-img {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin: 0 auto 22px auto;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.help-section-title {
+    color: #1976d2;
+    font-size: 1.1rem;
+    margin: 18px 0 8px 0;
+    font-weight: bold;
+}
+.help-list {
+    margin: 0 0 10px 18px;
+    padding: 0;
+    font-size: 1rem;
+    color: #333;
+    line-height: 1.7;
+}
+.help-list li {
+    margin-bottom: 4px;
+}
+body.dark-mode .help-title, body.dark-mode .help-section-title {
+    color: #66bb6a;
+}
+body.dark-mode .help-list {
+    color: #e0e0e0;
+}
+body.dark-mode .help-modal-content {
+    background: #23272a;
+}
+body.dark-mode .help-modal-body {
+    background: #23272a;
+}
+body.dark-mode .help-img {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+}
+.help-link {
+    color: #4a90e2;
+    font-size: 1.1rem;
+    font-weight: 400;
+    margin-left: 18px;
+    cursor: pointer;
+    opacity: 1; /* 改为固定显示，不透明 */
+    transition: color 0.2s, text-decoration 0.2s;
+    vertical-align: middle;
+    display: inline; /* 确保固定显示 */
+}
+.help-link:hover {
+    color: #1976d2;
+    text-decoration: underline;
+}
+@media (max-width: 600px) {
+    .header-top h1 {
+        font-size: 1.2rem;
+    }
+    .help-link {
+        font-size: 0.98rem;
+        margin-left: 8px;
+    }
+}
+@media (max-width: 700px) {
+    .help-modal-content {
+        max-width: 98vw;
+        min-width: 0;
+    }
+    .help-fab {
+        right: 10px;
+        bottom: 10px;
+        padding: 10px 16px;
+        font-size: 15px;
+    }
+} 
+
+.pin-star {
+    font-size: 16px;
+    color: #bbb;
+    margin-left: 8px;
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.2s, text-shadow 0.2s;
+    vertical-align: middle;
+    display: flex;
+    align-items: center;
+}
+.pin-star:hover {
+    color: #ffb300;
+    text-shadow: 0 2px 8px #ffecb3;
+}
+.pin-star:active {
+    color: #ff9800;
+}
+.task-item .pin-star {
+    align-self: flex-start;
+}
+.task-item .pin-star {
+    margin-top: 2px;
+}
+.pin-star.pinned, .pin-star[title*="取消置顶"] {
+    color: #ffb300;
+    text-shadow: 0 2px 8px #ffecb3;
+}
+
+
+
+/* 优先级颜色 - 更柔和的配色 */
+.priority-1 { background-color: #ef5350; } /* 红色 - 重要且紧急 */
+.priority-2 { background-color: #ffa726; } /* 橙色 - 重要不紧急 */
+.priority-3 { background-color: #42a5f5; } /* 蓝色 - 不重要但紧急 */
+.priority-4 { background-color: #66bb6a; } /* 绿色 - 不重要不紧急 */
+
+/* 黑夜模式下的优先级颜色 */
+body.dark-mode .priority-1 { background-color: #f44336; }
+body.dark-mode .priority-2 { background-color: #ff9800; }
+body.dark-mode .priority-3 { background-color: #2196f3; }
+body.dark-mode .priority-4 { background-color: #4caf50; }
+
+
+
+/* 统一任务操作图标颜色 - 参考蓝色系 */
+.task-actions-container span {
+    color: #2196F3 !important; /* 统一蓝色 */
+}
+
+/* 具体图标颜色设置 */
+.edit-task {
+    color: #2196F3 !important;
+}
+
+.copy-task {
+    color: #2196F3 !important;
+}
+
+.pin-task {
+    color: #2196F3 !important;
+}
+
+.delete-task {
+    color: #2196F3 !important;
+}
+
+/* 置顶状态的星标保持金色高亮 */
+.pin-task.pinned {
+    color: #ffb300 !important;
+}
+
+/* 悬停效果 */
+.task-actions-container span:hover {
+    color: #1976D2 !important; /* 深一点的蓝色 */
+    background-color: rgba(33, 150, 243, 0.1) !important;
+}
+
+.pin-task.pinned:hover {
+    color: #ff9800 !important; /* 置顶状态悬停时的橙色 */
+}
+
+/* 深色模式下的图标颜色 */
+body.dark-mode .task-actions-container span {
+    color: #64B5F6 !important; /* 深色模式下的浅蓝色 */
+}
+
+body.dark-mode .edit-task {
+    color: #64B5F6 !important;
+}
+
+body.dark-mode .copy-task {
+    color: #64B5F6 !important;
+}
+
+body.dark-mode .pin-task {
+    color: #64B5F6 !important;
+}
+
+body.dark-mode .delete-task {
+    color: #64B5F6 !important;
+}
+
+body.dark-mode .pin-task.pinned {
+    color: #ffb300 !important;
+}
+
+body.dark-mode .task-actions-container span:hover {
+    color: #90CAF9 !important; /* 深色模式悬停时的更浅蓝色 */
+    background-color: rgba(100, 181, 246, 0.2) !important;
+}
+
+body.dark-mode .pin-task.pinned:hover {
+    color: #ff9800 !important;
+}
+
+/* 优先级圆点 */
+.priority-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    margin-right: 6px;
+    flex-shrink: 0;
+}
+
+/* 截止日期样式 */
+.due-date {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* 日历图标样式 */
+.due-icon {
+    font-size: 14px !important;
+    vertical-align: middle;
+    line-height: 1;
+}
+
+/* 开始时间样式 */
+.start-date {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    color: #28a745;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.start-icon {
+    font-size: 14px !important;
+    color: #28a745;
+}
+
+/* 黑夜模式下的开始时间样式 */
+body.dark-mode .start-date {
+    color: #4ade80;
+}
+
+body.dark-mode .start-icon {
+    color: #4ade80;
+}
+
+/* 调整任务元数据的布局 */
+.task-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+    font-size: 13px;
+    color: #666;
+    flex-wrap: wrap;
+}
+
+/* 可视化看板统计数据样式 - 优化版本 */
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    padding: 0;
+}
+
+.dashboard-stats .stat-item {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 32px rgba(102, 126, 234, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dashboard-stats .stat-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.dashboard-stats .stat-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(102, 126, 234, 0.3);
+}
+
+.dashboard-stats .stat-item:hover::before {
+    opacity: 1;
+}
+
+.dashboard-stats .stat-item:nth-child(1) {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    box-shadow: 0 8px 32px rgba(102, 126, 234, 0.2);
+}
+
+.dashboard-stats .stat-item:nth-child(2) {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    box-shadow: 0 8px 32px rgba(240, 147, 251, 0.2);
+}
+
+.dashboard-stats .stat-item:nth-child(3) {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    box-shadow: 0 8px 32px rgba(79, 172, 254, 0.2);
+}
+
+.dashboard-stats .stat-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    position: relative;
+    z-index: 2;
+}
+
+.dashboard-stats .stat-label {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    position: relative;
+    z-index: 2;
+}
+
+.dashboard-stats .stat-item::after {
+    content: '';
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+}
+
+.dashboard-stats .stat-item:nth-child(1)::after {
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" fill="white" viewBox="0 0 24 24"><path d="M9 11H7v6h2v-6zm4 0h-2v6h2v-6zm4 0h-2v6h2v-6zm2.5-9H19V1h-2v1H7V1H5v1H3.5C2.67 2 2 2.67 2 3.5v15C2 19.33 2.67 20 3.5 20h17c.83 0 1.5-.67 1.5-1.5v-15C22 2.67 21.33 2 20.5 2z"/></svg>');
+    background-size: 20px;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.dashboard-stats .stat-item:nth-child(2)::after {
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" fill="white" viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>');
+    background-size: 20px;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.dashboard-stats .stat-item:nth-child(3)::after {
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" fill="white" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>');
+    background-size: 20px;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* 暗黑模式适配 */
+body.dark-mode .dashboard-stats .stat-item {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+body.dark-mode .dashboard-stats .stat-item:nth-child(1) {
+    background: linear-gradient(135deg, #4c63d2 0%, #5a4fcf 100%);
+    box-shadow: 0 8px 32px rgba(76, 99, 210, 0.3);
+}
+
+body.dark-mode .dashboard-stats .stat-item:nth-child(2) {
+    background: linear-gradient(135deg, #d946ef 0%, #ec4899 100%);
+    box-shadow: 0 8px 32px rgba(217, 70, 239, 0.3);
+}
+
+body.dark-mode .dashboard-stats .stat-item:nth-child(3) {
+    background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);
+    box-shadow: 0 8px 32px rgba(14, 165, 233, 0.3);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .dashboard-stats .stat-item {
+        padding: 1.5rem 1rem;
+    }
+    
+    .dashboard-stats .stat-number {
+        font-size: 2rem;
+    }
+    
+    .dashboard-stats .stat-label {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .dashboard-stats .stat-item {
+        padding: 1.25rem 0.75rem;
+    }
+    
+    .dashboard-stats .stat-number {
+        font-size: 1.8rem;
+    }
+}
+
+/* 添加加载动画效果 */
+@keyframes statCountUp {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.dashboard-stats .stat-number {
+    animation: statCountUp 0.6s ease-out;
+}
+
+.dashboard-stats .stat-item:nth-child(2) .stat-number {
+    animation-delay: 0.1s;
+}
+
+.dashboard-stats .stat-item:nth-child(3) .stat-number {
+    animation-delay: 0.2s;
+}
+
+/* 页面加载动画 */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* 应用动画 */
+.hero-section {
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.tabs {
+    animation: slideInRight 0.6s ease-out 0.2s both;
+}
+
+.quadrant {
+    animation: scaleIn 0.5s ease-out;
+}
+
+.quadrant:nth-child(1) { animation-delay: 0.1s; }
+.quadrant:nth-child(2) { animation-delay: 0.2s; }
+.quadrant:nth-child(3) { animation-delay: 0.3s; }
+.quadrant:nth-child(4) { animation-delay: 0.4s; }
+
+/* 按钮悬停效果 */
+.btn-primary {
+    background: var(--primary-gradient);
+    border: none;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-primary:hover::before {
+    opacity: 1;
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* 完成按钮样式统一 */
+.complete-task {
+    color: #2196F3 !important;
+    transition: all 0.3s ease;
+}
+
+.complete-task:hover {
+    background-color: rgba(33, 150, 243, 0.1);
+}
+
+/* 完成状态的按钮颜色 */
+.complete-task.completed {
+    color: #4CAF50 !important;
+}
+
+.complete-task.completed:hover {
+    background-color: rgba(76, 175, 80, 0.1);
+}
+
+/* 深色模式下的完成按钮 */
+body.dark-mode .complete-task {
+    color: #64B5F6 !important;
+}
+
+body.dark-mode .complete-task.completed {
+    color: #81C784 !important;
+}
+
+body.dark-mode .complete-task:hover {
+    background-color: rgba(100, 181, 246, 0.1);
+}
+
+body.dark-mode .complete-task.completed:hover {
+    background-color: rgba(129, 199, 132, 0.1);
+}

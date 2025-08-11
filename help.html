@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>象限时光 - 使用说明</title>
+    <link rel="stylesheet" href="help-style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.staticfile.org/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📋</text></svg>">
+</head>
+<body>
+    <div class="help-container">
+        <header class="help-header">
+            <div class="help-header-inner">
+                <div class="help-header-content">
+                    <div class="help-logo">
+                        <span class="material-icons">dashboard</span>
+                        <h1>象限时光</h1>
+                    </div>
+                    <div class="help-subtitle">
+                        <i class="fas fa-lightbulb"></i>
+                        把复杂的任务简单化，合理利用时间！
+                    </div>
+                    <button class="back-btn" onclick="window.close()">
+                        <span class="material-icons">arrow_back</span>
+                        返回应用
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="help-main">
+            <div class="hero-section">
+                <div class="hero-image">
+                    <img src="https://images.pexels.com/photos/5386754/pexels-photo-5386754.jpeg?auto=compress&w=800&h=400&fit=crop" alt="任务管理示意图" />
+                </div>
+                <div class="hero-text">
+                    <h2><i class="fas fa-rocket"></i> 欢迎使用象限时光</h2>
+                    <p>基于艾森豪威尔矩阵的智能任务管理工具，让您的时间管理更加高效！</p>
+                </div>
+            </div>
+
+            <section class="feature-section">
+                <h2><i class="fas fa-star"></i> 核心功能</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <h3>智能任务管理</h3>
+                        <p>创建、编辑、复制和删除任务，支持任务完成状态切换，让任务管理变得简单高效。</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-th-large"></i>
+                        </div>
+                        <h3>四象限分类</h3>
+                        <p>基于艾森豪威尔矩阵，按重要性和紧急性科学分类任务，帮您找到工作重点。</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>时间管理</h3>
+                        <p>设置任务开始时间和截止日期，合理规划时间安排，提高工作效率。</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-sort-amount-up"></i>
+                        </div>
+                        <h3>优先级管理</h3>
+                        <p>任务自动按优先级排序，重要任务优先显示，让您专注于最重要的事情。</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-thumbtack"></i>
+                        </div>
+                        <h3>任务固定</h3>
+                        <p>支持任务置顶功能，重要任务永远在前，确保不会遗漏关键任务。</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h3>主题切换</h3>
+                        <p>支持明亮/黑夜模式，护眼又美观，适应不同使用环境。</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="quadrant-section">
+                <h2><i class="fas fa-compass"></i> 四象限说明</h2>
+                <div class="quadrant-grid">
+                    <div class="quadrant-card urgent-important">
+                        <div class="quadrant-header">
+                            <span class="quadrant-icon">🔴</span>
+                            <h3>重要且紧急</h3>
+                        </div>
+                        <p><strong>危机处理</strong></p>
+                        <p>需要立即行动的任务，如紧急会议、突发问题等。</p>
+                        <div class="quadrant-tip">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            尽量减少此类任务，通过提前规划避免紧急情况
+                        </div>
+                    </div>
+                    <div class="quadrant-card important-not-urgent">
+                        <div class="quadrant-header">
+                            <span class="quadrant-icon">🟡</span>
+                            <h3>重要不紧急</h3>
+                        </div>
+                        <p><strong>规划发展</strong></p>
+                        <p>需要重点关注的长期目标，如学习、健康、人际关系等。</p>
+                        <div class="quadrant-tip">
+                            <i class="fas fa-lightbulb"></i>
+                            这是最重要的象限，应该投入最多时间和精力
+                        </div>
+                    </div>
+                    <div class="quadrant-card urgent-not-important">
+                        <div class="quadrant-header">
+                            <span class="quadrant-icon">🔵</span>
+                            <h3>不重要但紧急</h3>
+                        </div>
+                        <p><strong>日常事务</strong></p>
+                        <p>可以委托或快速处理的事务，如部分邮件、电话等。</p>
+                        <div class="quadrant-tip">
+                            <i class="fas fa-users"></i>
+                            尽量委托给他人或批量处理，节省时间
+                        </div>
+                    </div>
+                    <div class="quadrant-card not-urgent-not-important">
+                        <div class="quadrant-header">
+                            <span class="quadrant-icon">🟢</span>
+                            <h3>不重要不紧急</h3>
+                        </div>
+                        <p><strong>休闲娱乐</strong></p>
+                        <p>时间充裕时处理的事情，如娱乐、闲聊等。</p>
+                        <div class="quadrant-tip">
+                            <i class="fas fa-smile"></i>
+                            适度放松很重要，但不要占用过多时间
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="guide-section">
+                <h2><i class="fas fa-book-open"></i> 操作指南</h2>
+                <div class="guide-steps">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3><i class="fas fa-plus-circle"></i> 创建任务</h3>
+                            <p>点击"添加任务"按钮，填写任务标题、选择优先级和设置时间。</p>
+                            <div class="step-image">
+                                <img src="https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&w=400&h=200&fit=crop" alt="创建任务" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3><i class="fas fa-edit"></i> 管理任务</h3>
+                            <p>点击任务项打开详情弹窗，可编辑、复制、删除或置顶任务。弹窗支持拖拽移动。</p>
+                            <div class="step-image">
+                                <img src="https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&w=400&h=200&fit=crop" alt="管理任务" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3><i class="fas fa-check-circle"></i> 完成任务</h3>
+                            <p>点击完成按钮标记任务为已完成，勾选框用于选择删除任务。已完成的任务会显示为绿色。</p>
+                            <div class="step-image">
+                                <img src="https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg?auto=compress&w=400&h=200&fit=crop" alt="完成任务" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3><i class="fas fa-arrows-alt"></i> 调整优先级</h3>
+                            <p>在四象限视图中拖拽任务到不同象限改变优先级，在列表视图中拖拽调整显示顺序。</p>
+                            <div class="step-image">
+                                <img src="https://images.pexels.com/photos/3184317/pexels-photo-3184317.jpeg?auto=compress&w=400&h=200&fit=crop" alt="调整优先级" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="tips-section">
+                <h2><i class="fas fa-magic"></i> 高效技巧</h2>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-keyboard"></i>
+                        </div>
+                        <h3>快捷操作</h3>
+                        <ul>
+                            <li>双击任务项快速编辑任务标题</li>
+                            <li>按 ESC 键关闭模态框或退出全屏</li>
+                            <li>拖拽任务详情弹窗到舒适位置</li>
+                            <li>点击任务项打开详情进行编辑</li>
+                        </ul>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-sync-alt"></i>
+                        </div>
+                        <h3>数据同步</h3>
+                        <ul>
+                            <li>页面切换时自动同步最新数据</li>
+                            <li>多个浏览器标签页数据实时同步</li>
+                            <li>每30秒自动保存，数据永不丢失</li>
+                            <li>支持浏览器本地存储</li>
+                        </ul>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>进度统计</h3>
+                        <ul>
+                            <li>实时显示各象限进行中任务数量</li>
+                            <li>可视化看板展示任务完成情况</li>
+                            <li>每日一签提供正能量激励</li>
+                            <li>任务完成率统计分析</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="contact-section">
+                <h2><i class="fas fa-heart"></i> 关于象限时光</h2>
+                <div class="contact-content">
+                    <div class="contact-text">
+                        <p>象限时光是一款基于艾森豪威尔矩阵的智能任务管理工具，旨在帮助用户更好地管理时间和任务，提高工作效率。</p>
+                        <p>我们相信，通过科学的时间管理方法和直观的操作界面，每个人都能找到属于自己的高效工作节奏。</p>
+                        <div class="contact-features">
+                            <span class="feature-tag"><i class="fas fa-mobile-alt"></i> 响应式设计</span>
+                            <span class="feature-tag"><i class="fas fa-moon"></i> 深色模式</span>
+                            <span class="feature-tag"><i class="fas fa-save"></i> 自动保存</span>
+                            <span class="feature-tag"><i class="fas fa-drag"></i> 拖拽排序</span>
+                        </div>
+                    </div>
+                    <div class="contact-image">
+                        <img src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&w=500&h=300&fit=crop" alt="团队协作" />
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="help-footer">
+            <div class="footer-content">
+                <p><i class="fas fa-copyright"></i> 2025 象限时光 - 让时间管理更简单</p>
+                <div class="footer-links">
+                    <button onclick="window.close()" class="footer-btn">
+                        <i class="fas fa-arrow-left"></i> 返回应用
+                    </button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // 添加一些交互效果
+        document.addEventListener('DOMContentLoaded', function() {
+            // 平滑滚动
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // 卡片悬停效果
+            const cards = document.querySelectorAll('.feature-card, .tip-card, .step-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+<header class="help-header">
+    <div class="header-content">
+        <h1><i class="fas fa-clock"></i> 象限时光使用指南</h1>
+        <p class="subtitle">象限时光，让重要的事不再匆忙，让匆忙的事不再重要。</p>
+    </div>
+</header>

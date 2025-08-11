@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>象限时光</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- 引入 Material Icons 图标库 -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <!-- 引入中文字体 -->
+    <head>
+        <!-- 优化字体引入 -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        
+        <!-- Font Awesome 图标库 -->
+        <link href="https://cdn.staticfile.org/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    </head>
+    <!-- 引入 SortableJS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📋</text></svg>">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <!-- Logo区域 -->
+            <div class="logo-section">
+                <h1 class="logo">象限时光</h1>
+                <button id="theme-toggle-btn" title="主题切换" aria-label="主题切换" class="theme-toggle">
+                </button>
+            </div>
+            
+            <!-- 居中标题区域 - 位置互换 -->
+            <!-- 居中标题区域 - 位置互换 -->
+            <div class="center-titles">
+                <div class="main-title">"四格见天地，一步定乾坤"</div>
+                <div class="sub-title" id="help-link">象限时光，让重要的事不再匆忙，让匆忙的事不再重要。</div>
+            </div>
+            
+            <div class="tabs">
+                <button class="tab-button active" id="list-tab-btn">添加任务</button>
+                <button class="tab-button" id="quadrant-tab-btn">四象限视图</button>
+                <button class="tab-button" id="fortune-tab-btn">每日一签</button>
+                <button class="tab-button" id="dashboard-tab-btn">可视化看板</button>
+            </div>
+        </header>
+
+        <main>
+            <div id="list-view" class="view">
+                <div id="initial-add-container">
+                    <button id="initial-add-btn">
+                        <span class="material-icons">add_task</span>
+                        <span>添加任务</span>
+                    </button>
+                </div>
+                <div id="task-form-container" style="display: none;"></div>
+                <div id="task-actions" style="display: none;" class="task-actions">
+                    <div class="task-selection">
+                        <input type="checkbox" id="select-all-tasks">
+                        <label for="select-all-tasks">全选</label>
+                    </div>
+                    <button id="delete-selected-btn" class="danger-btn">
+                        <span class="material-icons">delete</span>
+                        <span>删除所选</span>
+                    </button>
+                </div>
+                <ul id="task-list" class="task-list"></ul>
+            </div>
+
+            <div class="quadrant-view" id="quadrant-view">
+                <div class="quadrant" id="q1" style="background: linear-gradient(135deg, #ffebee 0%, #fce4ec 100%);">
+                    <h3>
+                        <button class="expand-btn" data-quadrant="q1" title="放大/缩小">
+                            <span class="material-icons">fullscreen</span>
+                        </button>
+                        <span class="title-text">
+                            <span class="quadrant-dot" style="background: #f44336;"></span>
+                            重要且紧急
+                        </span>
+                        <span class="task-count" id="q1-count">0</span>
+                    </h3>
+                    <div class="quadrant-tasks" id="q1-tasks"></div>
+                </div>
+                <div class="quadrant" id="q2" style="background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);">
+                    <h3>
+                        <button class="expand-btn" data-quadrant="q2" title="放大/缩小">
+                            <span class="material-icons">fullscreen</span>
+                        </button>
+                        <span class="title-text">
+                            <span class="quadrant-dot" style="background: #ff9800;"></span>
+                            重要不紧急
+                        </span>
+                        <span class="task-count" id="q2-count">0</span>
+                    </h3>
+                    <div class="quadrant-tasks" id="q2-tasks"></div>
+                </div>
+                <div class="quadrant" id="q3" style="background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);">
+                    <h3>
+                        <button class="expand-btn" data-quadrant="q3" title="放大/缩小">
+                            <span class="material-icons">fullscreen</span>
+                        </button>
+                        <span class="title-text">
+                            <span class="quadrant-dot" style="background: #2196f3;"></span>
+                            不重要但紧急
+                        </span>
+                        <span class="task-count" id="q3-count">0</span>
+                    </h3>
+                    <div class="quadrant-tasks" id="q3-tasks"></div>
+                </div>
+                <div class="quadrant" id="q4" style="background: linear-gradient(135deg, #e8f5e8 0%, #c8e6c9 100%);">
+                    <h3>
+                        <button class="expand-btn" data-quadrant="q4" title="放大/缩小">
+                            <span class="material-icons">fullscreen</span>
+                        </button>
+                        <span class="title-text">
+                            <span class="quadrant-dot" style="background: #4caf50;"></span>
+                            不重要不紧急
+                        </span>
+                        <span class="task-count" id="q4-count">0</span>
+                    </h3>
+                    <div class="quadrant-tasks" id="q4-tasks"></div>
+                </div>
+            </div>
+            
+            <!-- 可视化看板视图 -->
+            <div id="dashboard-view" class="view" style="display: none;">
+                <div class="dashboard-stats">
+                    <div class="stat-item">
+                        <div class="stat-number" id="dashboard-total-tasks">0</div>
+                        <div class="stat-label">总任务</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="dashboard-completed-tasks">0</div>
+                        <div class="stat-label">已完成</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="dashboard-completion-rate">0%</div>
+                        <div class="stat-label">完成率</div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-section">
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h3>任务分布</h3>
+                                <i class="fas fa-chart-pie"></i>
+                            </div>
+                            <div class="chart-container">
+                                <div id="taskDistributionChart"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h3>完成趋势</h3>
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="chart-container">
+                                <div id="completionTrendChart"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h3>效率指标</h3>
+                                <i class="fas fa-tachometer-alt"></i>
+                            </div>
+                            <div class="metrics-grid">
+                                <div class="metric-item">
+                                    <div class="metric-value" id="avg-completion-time">--</div>
+                                    <div class="metric-label">平均完成时间</div>
+                                </div>
+                                <div class="metric-item">
+                                    <div class="metric-value" id="productivity-score">--</div>
+                                    <div class="metric-label">生产力评分</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 每日一签视图 -->
+            <div id="fortune-view" class="view" style="display: none;">
+                <div class="fortune-container">
+                    <div class="fortune-header">
+                        <div class="date-display">
+                            <div class="date-main" id="current-date"></div>
+                            <div class="date-lunar" id="lunar-date"></div>
+                        </div>
+                        <div class="fortune-title">每日一签</div>
+                        <div class="fortune-subtitle">hopefully have good fortune with you</div>
+                    </div>
+                    
+                    <div class="fortune-card" id="fortune-card">
+                        <div class="fortune-envelope" id="fortune-envelope">
+                            <div class="envelope-front">
+                                <div class="envelope-seal">🌟</div>
+                                <div class="envelope-text">点击抽取今日签文</div>
+                            </div>
+                        </div>
+                        
+                        <div class="fortune-content" id="fortune-content" style="display: none;">
+                            <div class="fortune-text" id="fortune-text"></div>
+                            <div class="fortune-meaning" id="fortune-meaning"></div>
+                            <div class="fortune-advice" id="fortune-advice"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="fortune-actions">
+                        <button id="draw-fortune-btn" class="fortune-btn primary">
+                            <span class="material-icons">auto_awesome</span>
+                            <span>抽取签文</span>
+                        </button>
+                        <button id="share-fortune-btn" class="fortune-btn secondary" style="display: none;">
+                            <span class="material-icons">share</span>
+                            <span>分享好运</span>
+                        </button>
+                        <button id="reset-fortune-btn" class="fortune-btn reset" style="display: none;">
+                            <span class="material-icons">refresh</span>
+                            <span>重新抽签</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="stars-container" id="stars-container"></div>
+            </div>
+        </main>
+    </div>
+
+    <div id="task-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>任务详情</h3>
+                <span class="modal-close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="modal-task-id">
+                <div class="form-group">
+                    <label for="modal-task-title">任务标题</label>
+                    <input type="text" id="modal-task-title">
+                </div>
+                <div class="form-group">
+                    <label for="modal-task-priority">优先级</label>
+                    <select id="modal-task-priority">
+                        <option value="4">不重要不紧急</option>
+                        <option value="3">不重要但紧急</option>
+                        <option value="2">重要不紧急</option>
+                        <option value="1">重要且紧急</option>
+                    </select>
+                </div>
+                <div class="form-group date-row">
+                    <div class="date-col">
+                        <label for="modal-task-start">开始日期</label>
+                        <input type="datetime-local" id="modal-task-start">
+                    </div>
+                    <div class="date-col">
+                        <label for="modal-task-end">结束日期</label>
+                        <input type="datetime-local" id="modal-task-end">
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button class="primary" id="update-task-btn"><span class="material-icons">save</span> 保存更改</button>
+                    <button id="set-top-btn"><span class="material-icons">star</span> 置顶</button>
+                    <button id="duplicate-task-btn"><span class="material-icons">content_copy</span> 创建副本</button>
+                    <button class="danger" id="delete-task-btn"><span class="material-icons">delete</span> 删除任务</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 说明按钮和弹窗 -->
+    <div id="help-modal" class="modal">
+      <div class="modal-content help-modal-content">
+        <span class="modal-close" onclick="closeHelpModal()">&times;</span>
+        <div class="modal-body help-modal-body">
+          <h2 class="help-title">象限时光使用说明</h2>
+          <div class="help-subtitle">把复杂的任务简单化</div>
+          <img src="https://images.pexels.com/photos/5386754/pexels-photo-5386754.jpeg?auto=compress&w=600&h=240&fit=crop" class="help-img" alt="任务管理示意图"/>
+          
+          <h3 class="help-section-title">🎯 核心功能</h3>
+          <ul class="help-list">
+            <li><strong>智能任务管理</strong>：创建、编辑、复制和删除任务，支持任务完成状态切换</li>
+            <li><strong>四象限分类</strong>：基于艾森豪威尔矩阵，按重要性和紧急性科学分类任务</li>
+            <li><strong>时间管理</strong>：设置任务开始时间和截止日期，合理规划时间安排</li>
+            <li><strong>优先级管理</strong>：任务自动按优先级排序，重要任务优先显示</li>
+            <li><strong>任务固定</strong>：支持任务置顶功能，重要任务永远在前</li>
+          </ul>
+          
+          <h3 class="help-section-title">🚀 高级特性</h3>
+          <ul class="help-list">
+            <li><strong>拖拽排序</strong>：在任务列表中拖拽调整顺序，在四象限间拖拽改变优先级</li>
+            <li><strong>双视图模式</strong>："添加任务"列表视图和"四象限视图"无缝切换</li>
+            <li><strong>主题切换</strong>：支持明亮/黑夜模式，护眼又美观</li>
+            <li><strong>进度统计</strong>：实时显示各象限进行中任务数量</li>
+            <li><strong>弹窗拖拽</strong>：任务详情弹窗支持拖拽移动，操作更灵活</li>
+            <li><strong>多标签页同步</strong>：多个浏览器标签页数据实时同步</li>
+            <li><strong>自动保存</strong>：每30秒自动保存，数据永不丢失</li>
+          </ul>
+          
+          <h3 class="help-section-title">📖 操作指南</h3>
+          <ol class="help-list">
+            <li><strong>创建任务</strong>：点击"添加任务"按钮，填写任务标题、选择优先级和设置时间</li>
+            <li><strong>管理任务</strong>：点击任务项打开详情弹窗，可编辑、复制、删除或置顶任务</li>
+            <li><strong>完成任务</strong>：勾选任务前的复选框标记为已完成</li>
+            <li><strong>调整优先级</strong>：在四象限视图中拖拽任务到不同象限改变优先级</li>
+            <li><strong>排序任务</strong>：在列表视图中拖拽任务调整显示顺序</li>
+            <li><strong>固定重要任务</strong>：点击任务详情中的星标图标将任务置顶</li>
+            <li><strong>切换视图</strong>：使用顶部标签页在"添加任务"和"四象限视图"间切换</li>
+            <li><strong>主题设置</strong>：点击右上角主题按钮切换明亮/黑夜模式</li>
+          </ol>
+          
+          <h3 class="help-section-title">💡 四象限说明</h3>
+          <ul class="help-list">
+            <li><strong>🔴 重要且紧急</strong>：危机处理，需要立即行动的任务</li>
+            <li><strong>🟡 重要不紧急</strong>：规划发展，需要重点关注的长期目标</li>
+            <li><strong>🔵 不重要但紧急</strong>：日常事务，可以委托或快速处理</li>
+            <li><strong>🟢 不重要不紧急</strong>：休闲娱乐，时间充裕时处理</li>
+          </ul>
+          
+          <h3 class="help-section-title">⚡ 快捷操作</h3>
+          <ul class="help-list">
+            <li>双击任务项快速编辑任务标题</li>
+            <li>拖拽任务详情弹窗到舒适位置</li>
+            <li>使用键盘 Enter 键快速添加任务</li>
+            <li>页面切换时自动同步最新数据</li>
+          </ul>
+          
+          <div style="text-align:right; margin-top:32px;">
+            <button class="primary" onclick="closeHelpModal()">开始高效管理</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

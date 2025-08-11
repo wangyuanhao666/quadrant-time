@@ -1,0 +1,714 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans SC', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: #ffffff; /* 改为白色背景 */
+    min-height: 100vh;
+}
+
+.help-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #fff;
+    min-height: 100vh;
+    box-shadow: 0 0 30px rgba(0,0,0,0.1);
+}
+
+/* Header Styles - 带白色边距的蓝色区域 */
+.help-header {
+    background: #ffffff; /* 外层白色背景 */
+    padding: 2rem;
+    text-align: center;
+    position: relative;
+}
+
+.help-header-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+    border-radius: 20px;
+    padding: 2rem;
+    color: white;
+    box-shadow: 0 10px 30px rgba(25, 118, 210, 0.3);
+}
+
+.help-header-content {
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.help-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.help-logo .material-icons {
+    font-size: 3rem;
+    color: #fff;
+}
+
+.help-logo h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0;
+    color: white;
+}
+
+.help-subtitle {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: white;
+}
+
+.back-btn {
+    background: rgba(255,255,255,0.2);
+    border: 2px solid rgba(255,255,255,0.3);
+    color: white;
+    padding: 0.8rem 1.5rem;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    background: rgba(255,255,255,0.3);
+    border-color: rgba(255,255,255,0.5);
+    transform: translateY(-2px);
+}
+
+/* 响应式设计调整 */
+@media (max-width: 768px) {
+    .help-header::before {
+        max-width: 100%; /* 移动端全宽显示 */
+    }
+    
+    .help-logo h1 {
+        font-size: 2rem;
+    }
+    
+    .help-subtitle {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .help-header {
+        padding: 1.5rem 0;
+    }
+    
+    .help-logo {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .help-logo h1 {
+        font-size: 1.5rem;
+    }
+}
+
+/* Main Content */
+.help-main {
+    padding: 0;
+}
+
+/* Hero Section */
+.hero-section {
+    padding: 3rem 2rem;
+    text-align: center;
+    background: #ffffff; /* 改为白色背景 */
+}
+
+.hero-image {
+    margin-bottom: 2rem;
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 600px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.hero-text h2 {
+    font-size: 2.2rem;
+    color: #1976d2;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.hero-text p {
+    font-size: 1.1rem;
+    color: #555; /* 调整为更深的颜色以适应白色背景 */
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Feature Section */
+.feature-section {
+    padding: 4rem 2rem;
+    background: #f8f9fa; /* 浅灰色背景区分 */
+}
+
+.feature-section h2 {
+    text-align: center;
+    font-size: 2rem;
+    color: #1976d2;
+    margin-bottom: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.feature-card {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    border-color: #1976d2;
+}
+
+.feature-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #1976d2, #1565c0);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    color: white;
+    font-size: 1.5rem;
+}
+
+.feature-card h3 {
+    font-size: 1.3rem;
+    color: #333;
+    margin-bottom: 1rem;
+}
+
+.feature-card p {
+    color: #555; /* 调整颜色 */
+    line-height: 1.6;
+}
+
+/* Quadrant Section - 重新设计布局 */
+.quadrant-section {
+    padding: 4rem 2rem;
+    background: #ffffff; /* 改为白色背景 */
+}
+
+.quadrant-section h2 {
+    text-align: center;
+    font-size: 2rem;
+    color: #1976d2; /* 改为蓝色以适应白色背景 */
+    margin-bottom: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+/* 重新设计四象限布局 - 2x2网格 */
+.quadrant-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.quadrant-card {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    transition: all 0.3s ease;
+    border: 3px solid transparent;
+}
+
+.quadrant-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.18);
+}
+
+.quadrant-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.quadrant-icon {
+    font-size: 2.5rem;
+}
+
+.quadrant-header h3 {
+    font-size: 1.4rem;
+    color: #333;
+    font-weight: 600;
+}
+
+.quadrant-card p {
+    color: #555; /* 调整颜色 */
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+.quadrant-card p strong {
+    color: #333;
+    font-size: 1.1rem;
+}
+
+.quadrant-tip {
+    background: #f8f9fa;
+    padding: 1.2rem;
+    border-radius: 10px;
+    margin-top: 1.5rem;
+    border-left: 4px solid #1976d2;
+    font-size: 0.95rem;
+    color: #444; /* 调整颜色 */
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    line-height: 1.5;
+}
+
+/* 四象限特定样式 */
+.urgent-important {
+    border-color: #f44336;
+}
+
+.urgent-important:hover {
+    border-color: #f44336;
+    box-shadow: 0 15px 35px rgba(244, 67, 54, 0.2);
+}
+
+.urgent-important .quadrant-tip {
+    border-left-color: #f44336;
+    background: #ffebee;
+}
+
+.important-not-urgent {
+    border-color: #ff9800;
+}
+
+.important-not-urgent:hover {
+    border-color: #ff9800;
+    box-shadow: 0 15px 35px rgba(255, 152, 0, 0.2);
+}
+
+.important-not-urgent .quadrant-tip {
+    border-left-color: #ff9800;
+    background: #fff3e0;
+}
+
+.urgent-not-important {
+    border-color: #2196f3;
+}
+
+.urgent-not-important:hover {
+    border-color: #2196f3;
+    box-shadow: 0 15px 35px rgba(33, 150, 243, 0.2);
+}
+
+.urgent-not-important .quadrant-tip {
+    border-left-color: #2196f3;
+    background: #e3f2fd;
+}
+
+.not-urgent-not-important {
+    border-color: #4caf50;
+}
+
+.not-urgent-not-important:hover {
+    border-color: #4caf50;
+    box-shadow: 0 15px 35px rgba(76, 175, 80, 0.2);
+}
+
+.not-urgent-not-important .quadrant-tip {
+    border-left-color: #4caf50;
+    background: #e8f5e8;
+}
+
+/* Guide Section */
+.guide-section {
+    padding: 4rem 2rem;
+    background: #f8f9fa; /* 浅灰色背景 */
+}
+
+.guide-section h2 {
+    text-align: center;
+    font-size: 2rem;
+    color: #1976d2;
+    margin-bottom: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.guide-steps {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.step-card {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    background: #fff;
+    padding: 2rem;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+.step-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.step-number {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #1976d2, #1565c0);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.step-content {
+    flex: 1;
+}
+
+.step-content h3 {
+    font-size: 1.3rem;
+    color: #333;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.step-content p {
+    color: #555; /* 调整颜色 */
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+.step-image {
+    margin-top: 1rem;
+}
+
+.step-image img {
+    width: 100%;
+    max-width: 300px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+/* Tips Section */
+.tips-section {
+    padding: 4rem 2rem;
+    background: #ffffff; /* 改为白色背景 */
+}
+
+.tips-section h2 {
+    text-align: center;
+    font-size: 2rem;
+    color: #1976d2; /* 改为蓝色 */
+    margin-bottom: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.tip-card {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    border: 2px solid #f0f0f0;
+}
+
+.tip-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    border-color: #1976d2;
+}
+
+.tip-icon {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #1976d2, #1565c0); /* 改为蓝色 */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    color: white;
+    font-size: 1.2rem;
+}
+
+.tip-card h3 {
+    font-size: 1.2rem;
+    color: #333;
+    margin-bottom: 1rem;
+}
+
+.tip-card ul {
+    list-style: none;
+    padding: 0;
+}
+
+.tip-card li {
+    color: #555; /* 调整颜色 */
+    margin-bottom: 0.5rem;
+    padding-left: 1.5rem;
+    position: relative;
+}
+
+.tip-card li:before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #4caf50;
+    font-weight: bold;
+}
+
+/* Contact Section */
+.contact-section {
+    padding: 4rem 2rem;
+    background: #f8f9fa; /* 浅灰色背景 */
+}
+
+.contact-section h2 {
+    text-align: center;
+    font-size: 2rem;
+    color: #1976d2; /* 改为蓝色 */
+    margin-bottom: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.contact-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    max-width: 1000px;
+    margin: 0 auto;
+    align-items: center;
+}
+
+.contact-text p {
+    color: #555; /* 调整颜色 */
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+    font-size: 1.1rem;
+}
+
+.contact-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.feature-tag {
+    background: linear-gradient(135deg, #1976d2, #1565c0); /* 改为蓝色 */
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.contact-image img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* Footer */
+.help-footer {
+    background: #333;
+    color: white;
+    padding: 2rem 0;
+    text-align: center;
+}
+
+.footer-content {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.footer-btn {
+    background: #1976d2;
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.footer-btn:hover {
+    background: #1565c0;
+    transform: translateY(-2px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .help-logo h1 {
+        font-size: 2rem;
+    }
+    
+    .help-subtitle {
+        font-size: 1rem;
+    }
+    
+    .hero-text h2 {
+        font-size: 1.8rem;
+    }
+    
+    .feature-grid,
+    .tips-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* 移动端四象限布局调整 */
+    .quadrant-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .step-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .contact-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .footer-content {
+        flex-direction: column;
+    }
+    
+    .help-main {
+        padding: 0;
+    }
+    
+    .feature-section,
+    .quadrant-section,
+    .guide-section,
+    .tips-section,
+    .contact-section {
+        padding: 2rem 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .help-header {
+        padding: 1.5rem 0;
+    }
+    
+    .help-logo {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .help-logo h1 {
+        font-size: 1.5rem;
+    }
+    
+    .hero-image img {
+        height: 200px;
+    }
+    
+    .feature-card,
+    .quadrant-card,
+    .tip-card {
+        padding: 1.5rem;
+    }
+    
+    .step-card {
+        padding: 1.5rem;
+    }
+}
